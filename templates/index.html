@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFL Stats Agent | CS 430</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="icon">🏈</span>
+                <h1>NFL Stats Agent</h1>
+            </div>
+            <div class="status-badge" id="health-status">
+                <span class="dot"></span> Service Online
+            </div>
+        </header>
+
+        <main id="chat-container">
+            <div class="message system-message">
+                Hello! I'm your NFL Statistics Agent. I can provide quarterback stats, compare players, and calculate 17-game projections using official nflverse data. How can I help you today?
+            </div>
+        </main>
+
+        <section class="prompt-chips">
+            <button class="chip" data-prompt="How did Patrick Mahomes perform in 2023?">Mahomes 2023 Stats</button>
+            <button class="chip" data-prompt="Compare Josh Allen and Lamar Jackson in 2024">Allen vs Lamar (2024)</button>
+            <button class="chip" data-prompt="What is C.J. Strouds 17-game projection for 2023?">Stroud 2023 Projection</button>
+        </section>
+
+        <footer>
+            <div class="input-area">
+                <input type="text" id="user-input" placeholder="Ask about NFL QB statistics..." autocomplete="off">
+                <button id="send-btn">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                    </svg>
+                </button>
+            </div>
+            <p class="disclaimer">Powered by Gemini 3.5 Flash Lite & nflverse Open Data</p>
+        </footer>
+    </div>
+
+    <!-- Markdown Parser & Sanitizer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

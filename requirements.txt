@@ -1,0 +1,7 @@
+flask
+google-genai
+pandas
+pyarrow
+requests
+gunicorn
+pytest
