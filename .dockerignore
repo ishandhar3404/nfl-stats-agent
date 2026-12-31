@@ -18,3 +18,8 @@ tests/
 *.pyo
 *.pyd
 .DS_Store
+POST-TEST.md
+POST-SECURITY.md
+README.md
+project_url.txt
+screencast_url.txt

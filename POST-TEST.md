@@ -1,19 +1,19 @@
 # Post-Deployment Test Report: NFL Stats Agent
 
+> Historical verification report from December 2026. These observations describe the original course deployment and have not been re-tested. Identifying infrastructure metadata has been redacted.
+
 ## 1. Post-Deployment Verdict
 **PASS (SERVICE OPERATIONAL)**
 
 ## 2. Cloud Run Service Metadata
 - **Service Name:** `nfl-stats-agent`
-- **Project ID:** `cloud-dhar-ishan`
+- **Project:** Google Cloud (identifier redacted)
 - **Region:** `us-central1`
-- **Service URL:** `https://nfl-stats-agent-422933568806.us-central1.run.app`
-- **Revision ID:** `nfl-stats-agent-00001-vl8`
-- **Image Digest:** `us-central1-docker.pkg.dev/cloud-dhar-ishan/cloud-run-source-deploy/nfl-stats-agent@sha256:d2374273859b6cbeaaf52bacd228f2cab8da460ff4249b941d0fcc31b553fd01`
-- **Traffic Split:** 100% on revision `nfl-stats-agent-00001-vl8`
+- **Service URL:** Omitted (historical deployment)
+- **Traffic Split:** 100% on the active revision
 - **Resource Allocations:** 1 CPU, 1 GiB Memory, Concurrency: 80, Timeout: 60s
 - **Scaling Limits:** Min instances: 0, Max instances: 2
-- **Service Account:** `nfl-stats-agent-sa@cloud-dhar-ishan.iam.gserviceaccount.com`
+- **Service Account:** Dedicated runtime identity (identifier redacted)
 
 ## 3. Validation Summary Matrix
 | Test Domain | Test Case / Endpoint | Status | Latency / Status Code | Notes |

@@ -1,13 +1,15 @@
 # Post-Deployment Security Audit Report: NFL Stats Agent
 
+> Historical course-project check from December 2026. This report documents the checks performed at that time; it is not a comprehensive security audit or an assessment of a current deployment. Identifying infrastructure metadata has been redacted.
+
 ## 1. Security Readiness Verdict
-**PASS (SECURE - NO CRITICAL / HIGH FINDINGS)**
+**PASS (no critical or high findings in the checks reported below)**
 
 ## 2. Cloud Run Security Configuration Summary
-- **IAM Invoker Status:** Public access enabled (`allUsers` has `roles/run.invoker`), as required for grading.
+- **IAM Invoker Status:** Public access enabled (`allUsers` has `roles/run.invoker`), for the original course demo.
 - **Secrets Management:** `GEMINI_API_KEY` loaded securely via Google Secret Manager (`secretKeyRef`). Zero plaintext secrets found in environment variables or container configuration.
 - **Ingress Policy:** `all` (standard public Cloud Run service).
-- **Service Account Principle of Least Privilege:** Dedicated runtime service account (`nfl-stats-agent-sa@cloud-dhar-ishan.iam.gserviceaccount.com`) granted `roles/secretmanager.secretAccessor` solely on the `GEMINI_API_KEY` secret.
+- **Service Account Principle of Least Privilege:** Dedicated runtime service account (identifier redacted) granted `roles/secretmanager.secretAccessor` solely on the `GEMINI_API_KEY` secret.
 
 ## 3. Security Finding Matrix
 | Domain | Security Check | Status | Severity | Details & Observed Header / Response |
@@ -21,7 +23,7 @@
 | Content Security Policy | CSP Header | **PASS** | LOW / NONE | Configured with restrictive policy (`default-src 'self'`). |
 
 ## 4. Detailed Vulnerability Remediation
-- **Vulnerabilities Identified:** None. All security headers are correctly implemented in Flask middleware, and credentials are securely isolated in Google Secret Manager.
+- **Findings from the original checks:** No issues were reported by these checks. Security headers were implemented in Flask middleware and credentials were supplied through Google Secret Manager. This report does not establish that the application is free of vulnerabilities. A new public deployment should also address rate limiting, request validation, and API cost controls.
 
 ## 5. Security Sign-Off Checklist
 - [x] No plaintext credentials or API keys embedded in code, Dockerfiles, or git history.

@@ -1,8 +1,10 @@
 # NFL Statistics Agent Web Application — Specification Document
 
+> Historical project specification from December 2026. Planned features, seasons, model versions, and deployment details may differ from the final implementation; refer to the README and source code for the implemented scope.
+
 **CS 430 Final Project Specification**  
 **Document Version:** 1.0.0  
-**Target Project:** `cloud-dhar-ishan`  
+**Target Project:** Google Cloud (project identifier redacted)  
 **Cloud Run Service:** `nfl-stats-agent` (Region: `us-central1`)  
 **Status:** Approved & Binding  
 
@@ -368,7 +370,7 @@ class QuarterbackSeasonStats:
 ## 6. Implementation Task Breakdown
 
 ### Phase 1: Environment & Project Setup
-- [ ] Task 1.1: Verify active GCP project (`cloud-dhar-ishan`) and ensure project directory isolation.
+- [ ] Task 1.1: Verify the active Google Cloud project and ensure project directory isolation.
 - [ ] Task 1.2: Create `requirements.txt` (`flask`, `google-genai`, `pandas`, `pyarrow`, `pytest`, `gunicorn`).
 - [ ] Task 1.3: Create `.gitignore` to protect virtualenvs, caches, and prevent secret leaks.
 
@@ -400,15 +402,15 @@ class QuarterbackSeasonStats:
 
 ### Phase 6: Automated Testing & Pre-Deployment Verification
 - [ ] Task 6.1: Run complete `pytest` test suite covering unit, integration, and edge cases.
-- [ ] Task 6.2: Execute `pre-deploy-test-application` skill and emit `PRE-TEST.md`.
+- [ ] Task 6.2: Run pre-deployment validation and record the results.
 
 ### Phase 7: Docker Containerization & Cloud Run Deployment
 - [ ] Task 7.1: Create production-ready `Dockerfile` (Python 3.11-slim, non-root user, gunicorn worker).
 - [ ] Task 7.2: Create `.dockerignore` to prevent uploading tests and local caches to Cloud Build.
-- [ ] Task 7.3: Use `secure-cloud-run-deployment` skill to configure Secret Manager for `GEMINI_API_KEY` and deploy `nfl-stats-agent` to Cloud Run.
-- [ ] Task 7.4: Save the deployed Cloud Run service URL to `project_url.txt`.
+- [ ] Task 7.3: Configure Secret Manager for `GEMINI_API_KEY` and deploy `nfl-stats-agent` to Cloud Run.
+- [ ] Task 7.4: Record and verify the deployed Cloud Run service URL.
 
 ### Phase 8: Post-Deployment Audits & Verification
-- [ ] Task 8.1: Execute `post-deploy-test-application` skill to verify live endpoints and emit `POST-TEST.md`.
-- [ ] Task 8.2: Execute `post-deploy-test-security` skill to verify IAM bindings and security headers, emitting `POST-SECURITY.md`.
+- [ ] Task 8.1: Run post-deployment verification of live endpoints and record results in `POST-TEST.md`.
+- [ ] Task 8.2: Check IAM bindings and security headers, recording results in `POST-SECURITY.md`.
 - [ ] Task 8.3: Perform end-to-end smoke test on the live Cloud Run URL.

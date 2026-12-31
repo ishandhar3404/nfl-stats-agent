@@ -7,3 +7,11 @@ venv/
 data/*.parquet
 data/*.json
 .env
+.env.*
+!.env.example
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+.DS_Store

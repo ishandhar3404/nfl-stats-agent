@@ -1,7 +1,9 @@
 # NFL Statistics Agent — Implementation Plan
 
+> Historical implementation plan from December 2026. Planned items and model references may differ from the final implementation.
+
 **Reference Specification:** [SPECIFICATION.md](./SPECIFICATION.md)  
-**Project:** `cloud-dhar-ishan`  
+**Project:** Google Cloud (project identifier redacted)  
 **Service:** `nfl-stats-agent`  
 
 ---
@@ -80,7 +82,7 @@ This plan outlines the phased implementation of the **NFL Statistics Agent**, a 
 ### Phase 6: Production Readiness & Verification
 - [ ] **Task 6.1: Pre-Deployment Tests**
   - Run the full test suite.
-  - Execute `@skill:pre-deploy-test-application`.
+  - Run pre-deployment application validation.
 - [ ] **Task 6.2: Dockerization**
   - Create a `Dockerfile` (Python 3.12-slim, non-root user).
   - Create `.dockerignore`.
@@ -90,10 +92,10 @@ This plan outlines the phased implementation of the **NFL Statistics Agent**, a 
 - [ ] **Task 7.1: Secret Management**
   - Use `gcloud secrets create GEMINI_API_KEY` if it doesn't exist.
 - [ ] **Task 7.2: Deployment Execution**
-  - Execute `@skill:secure-cloud-run-deployment`.
+  - Deploy the container to Cloud Run with secure credential injection.
   - Set `--memory 1Gi --cpu 1 --min-instances 0 --max-instances 2`.
 - [ ] **Task 7.3: Post-Deployment Audit**
-  - Execute `@skill:post-deploy-test-application` and `@skill:post-deploy-test-security`.
+  - Run post-deployment application and security checks.
 - [ ] **Verification**: Successful health check at the live `project_url.txt` endpoint.
 
 ---
